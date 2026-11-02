@@ -5,7 +5,6 @@ import { FooterReveal } from "@/components/footer-reveal";
 import { SiteHeader } from "@/components/site-header";
 import { SiteParallaxEffects } from "@/components/site-parallax-effects";
 import { SmoothScroll } from "@/components/smooth-scroll";
-import { VisitorTracker } from "@/components/visitor-tracker";
 import { SeoStructuredData } from "@/components/seo-structured-data";
 import "./globals.css";
 import "lenis/dist/lenis.css";
@@ -53,7 +52,6 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <SiteHeader />
         <SiteParallaxEffects />
         <SmoothScroll />
-        <VisitorTracker />
         {children}
         <FooterReveal><SiteFooter /></FooterReveal>
       </body>
