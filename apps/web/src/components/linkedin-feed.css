@@ -1,0 +1,154 @@
+.lf-feed { container: linkedin-feed / inline-size; color: var(--navy-950, #142533); }
+.lf-feed *, .lf-feed *::before, .lf-feed *::after { box-sizing: border-box; }
+.lf-heading, .lf-navigation { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; }
+.lf-heading { margin-bottom: 1.25rem; }
+.lf-heading h2 { font-size: clamp(2.25rem, 5vw, 4rem); margin: 0; }
+.lf-layout-controls { display: flex; padding: .25rem; gap: .2rem; background: #e8eeef; border-radius: .65rem; }
+.lf-feed button { font-family: inherit; cursor: pointer; }
+.lf-layout-controls button, .lf-navigation button, .lf-state button {
+  min-height: 44px; border: 1px solid transparent; border-radius: .45rem; padding: .45rem .85rem;
+  color: #183746; background: transparent; font-size: .9rem; font-weight: 650;
+}
+.lf-layout-controls button[aria-pressed="true"], .lf-navigation button, .lf-state button {
+  background: white; border-color: #bdccce; box-shadow: 0 1px 2px #14253310;
+}
+.lf-navigation button[aria-disabled="true"] { color: #596970; background: #e8eeef; cursor: default; }
+.lf-feed :focus-visible { outline: 3px solid #07768a; outline-offset: 3px; }
+.lf-list { display: grid; gap: 1.15rem; padding: 0; margin: 0; list-style: none; }
+.lf-list li { min-width: 0; }
+.lf-grid { grid-template-columns: minmax(0, 1fr); }
+@container linkedin-feed (min-width: 570px) {
+  .lf-grid { grid-template-columns: repeat(min(var(--lf-columns), 2), minmax(0, 1fr)); }
+}
+@container linkedin-feed (min-width: 850px) {
+  .lf-grid { grid-template-columns: repeat(var(--lf-columns), minmax(0, 1fr)); }
+}
+.lf-carousel, .lf-navigation { max-width: 42rem; margin-inline: auto; }
+.lf-navigation { margin-bottom: 1rem; font-size: .9rem; }
+.lf-card {
+  overflow: hidden; display: flex; flex-direction: column; height: 100%; border-radius: .375rem;
+  border: 1px solid var(--steel-200, #d1dcde); border-top: 3px solid var(--teal-700, #07768a); background: white; box-shadow: 0 6px 18px #2c42560a;
+}
+.lf-card-body { display: flex; flex: 1; align-items: flex-start; flex-direction: column; padding: 1.25rem; overflow-wrap: anywhere; }
+.lf-author { display: flex; align-items: center; gap: .65rem; font-size: .875rem; }
+.lf-author small { display: block; margin-top: .1rem; color: #4a606b; font-size: .8125rem; }
+.lf-glyph { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: .55rem; background: #e5f0f8; color: #075687; font-weight: 850; }
+.lf-card h3 { margin: 1.1rem 0 .4rem; font-size: 1.25rem; letter-spacing: -.025em; }
+.lf-card p { margin: 0; color: #3c525f; line-height: 1.55; }
+.lf-text-button { border: 0; background: none; padding: .55rem 0; min-height: 44px; text-decoration: underline; text-underline-offset: .2em; color: #155d70; font-size: .875rem; }
+.lf-original { margin-top: auto; padding-top: .85rem; display: inline-flex; min-height: 44px; align-items: center; font-weight: 700; color: #005b86; text-underline-offset: .22em; }
+.lf-embed-viewport { width: 100%; }
+.lf-embed { display: block; width: min(100%, 504px); border: 0; }
+.lf-state { border: 1px solid #d1dcde; border-radius: 1rem; background: white; display: grid; place-content: center; justify-items: center; gap: .75rem; min-height: 15rem; padding: 1.25rem; text-align: center; }
+.lf-state p { margin: 0; }
+.lf-description { margin: .65rem 0 0; max-width: 34rem; color: var(--steel-700, #3c525f); }
+
+.home-hero-content .hero-capabilities {
+  margin-top: 1.25rem;
+}
+
+.hero-linkedin {
+  width: 100%;
+  max-width: 32rem;
+  justify-self: end;
+  align-self: center;
+  padding: clamp(.875rem, 1.5vw, 1.25rem);
+  background: var(--navy-950, #071a2d);
+  border: 1px solid #ffffff38;
+  border-top: 3px solid var(--orange-500, #ff8a38);
+  box-shadow: 0 1rem 3rem #0004;
+}
+
+.hero-linkedin .lf-feed {
+  color: white;
+}
+
+.hero-linkedin .lf-heading {
+  margin-bottom: .75rem;
+}
+
+.hero-linkedin .lf-heading h2 {
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  line-height: 1.15;
+}
+
+.hero-linkedin .lf-navigation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  margin-bottom: .75rem;
+  font-family: var(--font-mono, monospace);
+  gap: .5rem;
+}
+
+.hero-linkedin .lf-navigation button,
+.hero-linkedin .lf-state button {
+  color: white;
+  background: transparent;
+  border-color: #ffffff66;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.hero-linkedin .lf-navigation button:first-child {
+  justify-self: start;
+}
+
+.hero-linkedin .lf-navigation button:last-child {
+  justify-self: end;
+}
+
+.hero-linkedin .lf-navigation button[aria-disabled="true"] {
+  color: #aebcc8;
+  border-color: #ffffff33;
+}
+
+.hero-linkedin .lf-navigation button:not([aria-disabled="true"]):hover,
+.hero-linkedin .lf-state button:hover {
+  border-color: var(--orange-500, #ff8a38);
+  color: var(--orange-500, #ff8a38);
+}
+
+.hero-linkedin .lf-card,
+.hero-linkedin .lf-state {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  box-shadow: none;
+}
+
+.hero-linkedin .lf-card-body {
+  padding: 0;
+}
+
+.hero-linkedin .lf-embed-viewport {
+  max-height: clamp(15rem, 36svh, 22rem);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  background: white;
+  scrollbar-width: none;
+}
+
+.hero-linkedin .lf-embed-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.hero-linkedin .lf-embed {
+  width: 100%;
+}
+
+.hero-linkedin .lf-original {
+  padding: 0;
+  margin-top: .35rem;
+  color: var(--orange-500, #ff8a38);
+}
+
+.hero-linkedin :focus-visible {
+  outline-color: var(--orange-500, #ff8a38);
+}
+
+@media (max-width: 1023px) {
+  .hero-linkedin {
+    justify-self: start;
+  }
+}

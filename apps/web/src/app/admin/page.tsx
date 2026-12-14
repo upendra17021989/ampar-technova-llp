@@ -18,6 +18,7 @@ export default function AdminPage() {
           <nav className="admin-nav" aria-label="Administration">
             <Link className="is-active" href="/admin">Enquiries</Link>
             <Link href="/admin/analytics">Analytics</Link>
+            <Link href="/admin/linkedin">LinkedIn posts</Link>
           </nav>
         </div>
         <AdminEnquiryManager />

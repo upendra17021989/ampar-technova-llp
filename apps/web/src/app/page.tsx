@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { HomepageEffects } from "@/components/homepage-effects";
+import { HomeLinkedInFeed } from "@/components/home-linkedin-feed";
 import { LogoIntro } from "@/components/logo-intro";
 import { ParallaxHeroMedia } from "@/components/parallax-hero-media";
 import { TechnologyDrawing } from "@/components/technology-drawing";
@@ -28,7 +29,19 @@ export default function HomePage() {
       <HomepageEffects />
       <div className="home-hero-scroll"><section className="home-hero" aria-labelledby="home-heading">
         <ParallaxHeroMedia />
-        <div className="shell hero-grid"><div className="home-hero-content"><p className="eyebrow">Corrosion-resistant engineering / Gujarat, India</p><h1 id="home-heading">Engineering Tomorrow&apos;s Corrosion-Resistant Solutions</h1><p className="lead">Advanced thermoplastics, FRP, dual-laminate technology and process equipment for demanding industrial applications.</p><div className="action-row"><Link className="button button-primary" href="/request-a-quote">Request a Quote</Link><Link className="button button-inverse" href="/products">Explore Products</Link></div></div><div className="hero-capabilities" aria-label="Core capabilities"><span>FRP Engineering</span><span>Thermoplastic Fabrication</span><span>Dual Laminate</span><span>Process Equipment</span></div></div>
+        <div className="shell hero-grid">
+          <div className="home-hero-content">
+            <p className="eyebrow">Corrosion-resistant engineering / Gujarat, India</p>
+            <h1 id="home-heading">Engineering Tomorrow&apos;s Corrosion-Resistant Solutions</h1>
+            <p className="lead">Advanced thermoplastics, FRP, dual-laminate technology and process equipment for demanding industrial applications.</p>
+            <div className="action-row">
+              <Link className="button button-primary" href="/request-a-quote">Request a Quote</Link>
+              <Link className="button button-inverse" href="/products">Explore Products</Link>
+            </div>
+            <div className="hero-capabilities" aria-label="Core capabilities"><span>FRP Engineering</span><span>Thermoplastic Fabrication</span><span>Dual Laminate</span><span>Process Equipment</span></div>
+          </div>
+          <HomeLinkedInFeed />
+        </div>
         <div className="shell hero-footnote"><span>Design</span><span>Manufacture</span><span>Installation support</span></div>
       </section></div>
 
