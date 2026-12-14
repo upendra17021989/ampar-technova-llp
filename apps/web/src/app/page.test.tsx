@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import HomePage from "./page";
 
@@ -13,6 +13,8 @@ describe("HomePage", () => {
 
   afterEach(() => {
     cleanup();
+    vi.useRealTimers();
+    vi.restoreAllMocks();
     vi.unstubAllGlobals();
   });
 
@@ -59,5 +61,47 @@ describe("HomePage", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Previous" }));
     expect(screen.getByTitle("Embedded LinkedIn post 2")).toBeInTheDocument();
+    const firstDot = screen.getByRole("button", { name: "Go to post 1 of 3" });
+    fireEvent.click(firstDot);
+    expect(firstDot).toHaveAttribute("aria-current", "true");
+    expect(screen.getByTitle("Embedded LinkedIn post")).toBeInTheDocument();
+  });
+
+  it("loops automatically, pauses on hover and allows the visitor to stop rotation", async () => {
+    vi.useFakeTimers();
+    vi.spyOn(document, "hidden", "get").mockReturnValue(false);
+    vi.stubGlobal("matchMedia", vi.fn(() => ({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() })));
+    await act(async () => { render(<HomePage />); });
+
+    const tick = () => act(() => vi.advanceTimersByTime(12000));
+    expect(screen.getByRole("status")).toHaveTextContent("Post 1 of 3");
+    tick();
+    expect(screen.getByRole("status")).toHaveTextContent("Post 2 of 3");
+    tick();
+    tick();
+    expect(screen.getByRole("status")).toHaveTextContent("Post 1 of 3");
+
+    const post = screen.getByRole("region", { name: "Scrollable LinkedIn post" });
+    fireEvent.mouseEnter(post);
+    tick();
+    expect(screen.getByRole("status")).toHaveTextContent("Post 1 of 3");
+    fireEvent.mouseLeave(post);
+
+    fireEvent.click(screen.getByRole("button", { name: "Pause auto-rotation" }));
+    tick();
+    expect(screen.getByRole("status")).toHaveTextContent("Post 1 of 3");
+    fireEvent.click(screen.getByRole("button", { name: "Play auto-rotation" }));
+    tick();
+    expect(screen.getByRole("status")).toHaveTextContent("Post 2 of 3");
+  });
+
+  it("starts paused when the visitor prefers reduced motion", async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal("matchMedia", vi.fn(() => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() })));
+    await act(async () => { render(<HomePage />); });
+
+    expect(screen.getByRole("button", { name: "Play auto-rotation" })).toBeInTheDocument();
+    act(() => vi.advanceTimersByTime(12000));
+    expect(screen.getByRole("status")).toHaveTextContent("Post 1 of 3");
   });
 });

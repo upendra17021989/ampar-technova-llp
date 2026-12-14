@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import './linkedin-feed.css';
 
 export type LinkedInPost = {
@@ -24,6 +24,7 @@ type FeedProps = {
   defaultLayout?: FeedLayout;
   allowLayoutSwitch?: boolean;
   compactEmbeds?: boolean;
+  autoRotateMs?: number;
   columns?: 1 | 2 | 3;
   renderCover?: (post: LinkedInPost) => ReactNode;
   title?: string;
@@ -48,10 +49,11 @@ function linkedinUrl(value?: string, embed = false) {
   }
 }
 
-function PostCard({ post, renderCover, compactEmbeds }: {
+function PostCard({ post, renderCover, compactEmbeds, onPreviewScroll }: {
   post: LinkedInPost;
   renderCover?: FeedProps['renderCover'];
   compactEmbeds: boolean;
+  onPreviewScroll?: () => void;
 }) {
   const [expanded, setExpanded] = useState(false);
   const [showEmbed, setShowEmbed] = useState(post.showEmbedByDefault ?? false);
@@ -90,6 +92,7 @@ function PostCard({ post, renderCover, compactEmbeds }: {
                 role={compact ? 'region' : undefined}
                 aria-label={compact ? 'Scrollable LinkedIn post' : undefined}
                 data-lenis-prevent={compact ? '' : undefined}
+                onScroll={onPreviewScroll}
               >
                 <iframe
                   className="lf-embed"
@@ -109,37 +112,98 @@ function PostCard({ post, renderCover, compactEmbeds }: {
   );
 }
 
-function PostList({ posts, layout, columns, renderCover, compactEmbeds }: {
+const reducedMotionQuery = '(prefers-reduced-motion: reduce)';
+
+function subscribeToReducedMotion(changed: () => void) {
+  const preference = window.matchMedia?.(reducedMotionQuery);
+  preference?.addEventListener?.('change', changed);
+  return () => preference?.removeEventListener?.('change', changed);
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia?.(reducedMotionQuery)?.matches ?? false;
+}
+
+function PostList({ posts, layout, columns, renderCover, compactEmbeds, autoRotateMs }: {
   posts: readonly LinkedInPost[];
   layout: FeedLayout;
   columns: number;
   renderCover?: FeedProps['renderCover'];
   compactEmbeds: boolean;
+  autoRotateMs: number;
 }) {
   const [index, setIndex] = useState(0);
+  const [rotation, setRotation] = useState<boolean>();
+  const [hovered, setHovered] = useState(false);
+  const reducedMotion = useSyncExternalStore(subscribeToReducedMotion, prefersReducedMotion, () => true);
+  const list = useRef<HTMLUListElement>(null);
   const carousel = layout === 'carousel';
+  const canRotate = carousel && posts.length > 1 && autoRotateMs > 0;
+  const playing = canRotate && (rotation ?? !reducedMotion);
   const active = Math.min(index, posts.length - 1);
   const visiblePosts = carousel ? [posts[active]] : posts;
   const listId = useId();
 
+  useEffect(() => {
+    if (!playing || hovered) return;
+    const timer = window.setInterval(() => {
+      if (!document.hidden && !list.current?.contains(document.activeElement)) {
+        setIndex(current => (current + 1) % posts.length);
+      }
+    }, autoRotateMs);
+    return () => window.clearInterval(timer);
+  }, [autoRotateMs, hovered, playing, posts.length]);
+
+  function goTo(next: number) {
+    if (next < 0 || next >= posts.length) return;
+    if (canRotate) setRotation(false);
+    setIndex(next);
+  }
+
+  const pauseOnInteraction = canRotate ? () => setRotation(false) : undefined;
+
   return (
-    <>
+    <div onMouseEnter={canRotate ? () => setHovered(true) : undefined}
+         onMouseLeave={canRotate ? () => setHovered(false) : undefined}>
       {carousel && posts.length > 1 && (
-        <div className="lf-navigation" role="group" aria-label="Carousel navigation">
-          <button type="button" aria-controls={listId} aria-disabled={active === 0} onClick={() => active > 0 && setIndex(active - 1)}>Previous</button>
-          <span role="status">Post {active + 1} of {posts.length}</span>
-          <button type="button" aria-controls={listId} aria-disabled={active === posts.length - 1} onClick={() => active < posts.length - 1 && setIndex(active + 1)}>Next</button>
+        <div className={`lf-navigation${canRotate ? ' lf-navigation--rotating' : ''}`} role="group" aria-label="Carousel navigation">
+          {canRotate && (
+            <button className="lf-icon-button" type="button" aria-controls={listId} aria-label={playing ? 'Pause auto-rotation' : 'Play auto-rotation'} onClick={() => setRotation(!playing)}>
+              <span className={`lf-icon lf-icon--${playing ? 'pause' : 'play'}`} aria-hidden="true" />
+            </button>
+          )}
+          <button className="lf-icon-button" type="button" aria-label="Previous" aria-controls={listId} aria-disabled={active === 0} onFocus={pauseOnInteraction} onClick={() => goTo(active - 1)}>
+            <span className="lf-icon lf-icon--previous" aria-hidden="true" />
+          </button>
+          <div className="lf-dots" role="group" aria-label="Choose a post">
+            {posts.map((post, position) => (
+              <button
+                key={post.id}
+                className="lf-dot"
+                type="button"
+                aria-controls={listId}
+                aria-current={active === position ? 'true' : undefined}
+                aria-label={`Go to post ${position + 1} of ${posts.length}`}
+                onFocus={pauseOnInteraction}
+                onClick={() => goTo(position)}
+              />
+            ))}
+          </div>
+          <span className="lf-sr-only" role="status" aria-live={playing ? 'off' : 'polite'}>Post {active + 1} of {posts.length}</span>
+          <button className="lf-icon-button" type="button" aria-label="Next" aria-controls={listId} aria-disabled={active === posts.length - 1} onFocus={pauseOnInteraction} onClick={() => goTo(active + 1)}>
+            <span className="lf-icon lf-icon--next" aria-hidden="true" />
+          </button>
         </div>
       )}
-      <ul id={listId} className={`lf-list lf-${layout}`} style={{ '--lf-columns': columns } as CSSProperties}>
-        {visiblePosts.map(post => <li key={post.id}><PostCard post={post} renderCover={renderCover} compactEmbeds={compactEmbeds} /></li>)}
+      <ul ref={list} id={listId} className={`lf-list lf-${layout}`} style={{ '--lf-columns': columns } as CSSProperties} onFocus={pauseOnInteraction}>
+        {visiblePosts.map(post => <li key={post.id}><PostCard post={post} renderCover={renderCover} compactEmbeds={compactEmbeds} onPreviewScroll={pauseOnInteraction} /></li>)}
       </ul>
-    </>
+    </div>
   );
 }
 
 export function LinkedInFeed({
-  loadPosts, defaultLayout = 'grid', allowLayoutSwitch = true, compactEmbeds = false, columns = 3,
+  loadPosts, defaultLayout = 'grid', allowLayoutSwitch = true, compactEmbeds = false, autoRotateMs = 0, columns = 3,
   renderCover, title = 'Latest posts', description,
 }: FeedProps) {
   const [layout, setLayout] = useState(defaultLayout);
@@ -187,7 +251,7 @@ export function LinkedInFeed({
           </div>
         )}
         {current?.posts?.length === 0 && <div className="lf-state" role="status">No posts to display yet.</div>}
-        {!!current?.posts?.length && <PostList posts={current.posts} layout={layout} columns={columnCount} renderCover={renderCover} compactEmbeds={compactEmbeds} />}
+        {!!current?.posts?.length && <PostList posts={current.posts} layout={layout} columns={columnCount} renderCover={renderCover} compactEmbeds={compactEmbeds} autoRotateMs={autoRotateMs} />}
       </div>
     </section>
   );

@@ -43,10 +43,6 @@
 .lf-state p { margin: 0; }
 .lf-description { margin: .65rem 0 0; max-width: 34rem; color: var(--steel-700, #3c525f); }
 
-.home-hero-content .hero-capabilities {
-  margin-top: 1.25rem;
-}
-
 .hero-linkedin {
   width: 100%;
   max-width: 32rem;
@@ -80,6 +76,16 @@
   gap: .5rem;
 }
 
+.hero-linkedin .lf-navigation--rotating {
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  text-align: center;
+  font-size: .8125rem;
+}
+
+.hero-linkedin .lf-navigation--rotating button {
+  padding-inline: .5rem;
+}
+
 .hero-linkedin .lf-navigation button,
 .hero-linkedin .lf-state button {
   color: white;
@@ -89,11 +95,11 @@
   box-shadow: none;
 }
 
-.hero-linkedin .lf-navigation button:first-child {
+.hero-linkedin .lf-navigation > button:first-child {
   justify-self: start;
 }
 
-.hero-linkedin .lf-navigation button:last-child {
+.hero-linkedin .lf-navigation > button:last-child {
   justify-self: end;
 }
 
@@ -147,8 +153,99 @@
   outline-color: var(--orange-500, #ff8a38);
 }
 
+.lf-navigation .lf-icon-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  padding: 0;
+}
+
+.lf-icon {
+  display: block;
+}
+
+.lf-icon--play {
+  border-left: 10px solid currentColor;
+  border-block: 6px solid transparent;
+}
+
+.lf-icon--pause {
+  width: 9px;
+  height: 12px;
+  border-inline: 3px solid currentColor;
+}
+
+.lf-icon--previous,
+.lf-icon--next {
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.lf-icon--previous {
+  transform: rotate(-135deg);
+}
+
+.lf-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-height: 80px;
+  overflow-y: auto;
+}
+
+.lf-navigation .lf-dots .lf-dot {
+  display: grid;
+  flex: 0 0 24px;
+  place-items: center;
+  min-height: 24px;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.lf-dot::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: .55;
+}
+
+.lf-dot[aria-current="true"]::before {
+  width: 10px;
+  height: 10px;
+  background: var(--orange-500, #ff8a38);
+  opacity: 1;
+}
+
+.lf-dots .lf-dot:focus-visible {
+  outline-offset: -2px;
+}
+
+.lf-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 @media (max-width: 1023px) {
   .hero-linkedin {
     justify-self: start;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-linkedin {
+    padding: .75rem;
   }
 }

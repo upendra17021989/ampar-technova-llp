@@ -17,6 +17,7 @@ export function HomeLinkedInFeed() {
         loadPosts={loadPosts}
         title="LinkedIn updates"
         defaultLayout="carousel"
+        autoRotateMs={12000}
         allowLayoutSwitch={false}
         compactEmbeds
       />

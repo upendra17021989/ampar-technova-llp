@@ -38,9 +38,9 @@ export default function HomePage() {
               <Link className="button button-primary" href="/request-a-quote">Request a Quote</Link>
               <Link className="button button-inverse" href="/products">Explore Products</Link>
             </div>
-            <div className="hero-capabilities" aria-label="Core capabilities"><span>FRP Engineering</span><span>Thermoplastic Fabrication</span><span>Dual Laminate</span><span>Process Equipment</span></div>
           </div>
           <HomeLinkedInFeed />
+          <div className="hero-capabilities" aria-label="Core capabilities"><span>FRP Engineering</span><span>Thermoplastic Fabrication</span><span>Dual Laminate</span><span>Process Equipment</span></div>
         </div>
         <div className="shell hero-footnote"><span>Design</span><span>Manufacture</span><span>Installation support</span></div>
       </section></div>
