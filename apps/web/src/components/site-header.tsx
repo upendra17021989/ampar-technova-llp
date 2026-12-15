@@ -2,15 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { CSSProperties } from "react";
 import { useEffect, useRef, useState } from "react";
 
 const navigation = [
-  ["Materials", "/materials", "03"],
-  ["Industries", "/industries", "04"],
-  ["Capabilities", "/capabilities", "05"],
-  ["Quality", "/quality", "06"],
-  ["Locations", "/locations", "07"],
+  ["Materials", "/materials"],
+  ["Industries", "/industries"],
+  ["Capabilities", "/capabilities"],
+  ["Quality", "/quality"],
+  ["Locations", "/locations"],
 ] as const;
 
 const technologyNavigation = [
@@ -36,6 +35,7 @@ export function SiteHeader() {
   const [currentHash, setCurrentHash] = useState("");
   const aboutRef = useRef<HTMLDivElement>(null);
   const technologiesRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const isHome = pathname === "/";
 
   useEffect(() => {
@@ -81,6 +81,7 @@ export function SiteHeader() {
     }
     function closeOnEscape(event: KeyboardEvent) {
       if (event.key === "Escape") {
+        if (menuButtonRef.current?.getAttribute("aria-expanded") === "true") menuButtonRef.current.focus();
         setAboutOpen(false);
         setTechnologiesOpen(false);
         setOpen(false);
@@ -126,21 +127,22 @@ export function SiteHeader() {
           <span className="brand-wordmark"><strong>AMPAR</strong><span>Technova LLP</span><small>Engineering corrosion resistance</small></span>
         </Link>
 
-        <button className="menu-button" type="button" aria-expanded={open} aria-controls="primary-navigation" onClick={() => setOpen((current) => !current)}>
-          <span className="menu-button-lines" aria-hidden="true"><i /><i /></span>
-          <span>{open ? "Close" : "Menu"}</span>
-        </button>
+        <div className="mobile-header-actions">
+          <Link className="button button-primary mobile-quote-link" href="/request-a-quote" aria-current={isActive("/request-a-quote") ? "page" : undefined} onClick={closeNavigation}>Get a quote</Link>
+          <button ref={menuButtonRef} className="menu-button" type="button" aria-expanded={open} aria-controls="primary-navigation" onClick={() => open ? closeNavigation() : setOpen(true)}>
+            <span className="menu-button-lines" aria-hidden="true"><i /><i /></span>
+            <span>{open ? "Close" : "Menu"}</span>
+          </button>
+        </div>
 
         <nav id="primary-navigation" className={open ? "primary-nav is-open" : "primary-nav"} aria-label="Primary navigation">
-          <div className="mobile-menu-meta" aria-hidden="true"><span>AMPAR / NAVIGATION</span><span>ANKLESHWAR / DAHEJ</span></div>
-
-          <Link style={{ "--nav-index": 0 } as CSSProperties} className={isActive("/products") ? "nav-link-active" : undefined} aria-current={isActive("/products") ? "page" : undefined} href="/products" onClick={closeNavigation}>
-            <span className="mobile-nav-number" aria-hidden="true">01</span>Products
+          <Link className={isActive("/products") ? "nav-link-active" : undefined} aria-current={isActive("/products") ? "page" : undefined} href="/products" onClick={closeNavigation}>
+            Products
           </Link>
 
-          <div className="nav-dropdown" ref={technologiesRef} style={{ "--nav-index": 1 } as CSSProperties}>
+          <div className="nav-dropdown" ref={technologiesRef}>
             <button className={pathname.startsWith("/technologies") ? "nav-dropdown-trigger nav-link-active" : "nav-dropdown-trigger"} type="button" aria-expanded={technologiesOpen} aria-controls="technologies-navigation" onClick={() => setTechnologiesOpen((current) => !current)}>
-              <span><span className="mobile-nav-number" aria-hidden="true">02</span>Technologies</span><span className="nav-chevron" aria-hidden="true" />
+              <span>Technologies</span><span className="nav-chevron" aria-hidden="true" />
             </button>
             <div id="technologies-navigation" className={technologiesOpen ? "nav-dropdown-menu is-open" : "nav-dropdown-menu"}>
               {technologyNavigation.map(([label, href]) => (
@@ -149,15 +151,15 @@ export function SiteHeader() {
             </div>
           </div>
 
-          {navigation.map(([label, href, number], index) => (
-            <Link key={label} style={{ "--nav-index": index + 2 } as CSSProperties} className={isActive(href) ? "nav-link-active" : undefined} aria-current={isActive(href) ? "page" : undefined} href={href} onClick={closeNavigation}>
-              <span className="mobile-nav-number" aria-hidden="true">{number}</span>{label}
+          {navigation.map(([label, href]) => (
+            <Link key={label} className={isActive(href) ? "nav-link-active" : undefined} aria-current={isActive(href) ? "page" : undefined} href={href} onClick={closeNavigation}>
+              {label}
             </Link>
           ))}
 
-          <div className="nav-dropdown" ref={aboutRef} style={{ "--nav-index": 7 } as CSSProperties}>
+          <div className="nav-dropdown" ref={aboutRef}>
             <button className={pathname.startsWith("/about") ? "nav-dropdown-trigger nav-link-active" : "nav-dropdown-trigger"} type="button" aria-expanded={aboutOpen} aria-controls="about-navigation" onClick={() => setAboutOpen((current) => !current)}>
-              <span><span className="mobile-nav-number" aria-hidden="true">08</span>About Us</span><span className="nav-chevron" aria-hidden="true" />
+              <span>About Us</span><span className="nav-chevron" aria-hidden="true" />
             </button>
             <div id="about-navigation" className={aboutOpen ? "nav-dropdown-menu is-open" : "nav-dropdown-menu"}>
               {aboutNavigation.map(([label, href]) => (
@@ -166,8 +168,8 @@ export function SiteHeader() {
             </div>
           </div>
 
-          <Link style={{ "--nav-index": 8 } as CSSProperties} className={isActive("/contact") ? "nav-link-active" : undefined} aria-current={isActive("/contact") ? "page" : undefined} href="/contact" onClick={closeNavigation}>
-            <span className="mobile-nav-number" aria-hidden="true">09</span>Contact Us
+          <Link className={isActive("/contact") ? "nav-link-active" : undefined} aria-current={isActive("/contact") ? "page" : undefined} href="/contact" onClick={closeNavigation}>
+            Contact Us
           </Link>
           <Link className={isActive("/request-a-quote") ? "button button-primary nav-cta nav-cta-active" : "button button-primary nav-cta"} aria-current={isActive("/request-a-quote") ? "page" : undefined} href="/request-a-quote" onClick={closeNavigation}>Request a Quote <span aria-hidden="true">→</span></Link>
           <div className="mobile-menu-contact">

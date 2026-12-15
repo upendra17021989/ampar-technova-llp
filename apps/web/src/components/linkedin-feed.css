@@ -248,4 +248,8 @@
   .hero-linkedin {
     padding: .75rem;
   }
+
+  .hero-linkedin .lf-embed-viewport {
+    max-height: clamp(11rem, 34svh, 17rem);
+  }
 }

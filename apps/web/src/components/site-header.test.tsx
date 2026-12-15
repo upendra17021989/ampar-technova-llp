@@ -14,6 +14,9 @@ describe("SiteHeader", () => {
     fireEvent.click(trigger);
     expect(trigger).toHaveAttribute("aria-expanded", "true");
     expect(screen.getByRole("navigation", { name: /primary navigation/i })).toHaveClass("is-open");
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(trigger).toHaveFocus();
   });
 
   it("exposes the three technology submenus and the dedicated capabilities page", () => {

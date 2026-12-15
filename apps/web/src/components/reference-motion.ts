@@ -9,6 +9,12 @@ export function mountReferenceMotion(root: HTMLElement) {
   media.add("(prefers-reduced-motion: no-preference)", () => {
     root.classList.add("reference-motion");
     const select = gsap.utils.selector(root);
+    select(".home-product-family").forEach((card: HTMLElement) => {
+      gsap.from(card, {
+        y: 14, opacity: 0.86, duration: 0.5, ease: "power2.out",
+        scrollTrigger: { trigger: card, start: "top 92%", once: true },
+      });
+    });
     select(".home-hero-content > p, .home-hero-content > .action-row, .hero-capabilities, .positioning-copy, .section-intro, .process-intro > p, .process-steps > li, .quality-copy > p, .quality-evidence, .reach-grid > div, .final-cta .button, .interior-page .section > .shell").forEach((target: HTMLElement) => {
       if (root.matches(".products-index") && target.matches(".section > .shell")) return;
       gsap.from(target, { y: 28, opacity: 0, duration: 0.9, ease: "expo.out",
@@ -27,30 +33,6 @@ export function mountReferenceMotion(root: HTMLElement) {
         { clipPath: "polygon(0% 0%, 100% 0%, 135% 50%, 100% 100%, 0% 100%)", duration: 1.4, ease: "power3.inOut",
           scrollTrigger: { trigger: image, start: "top 88%", once: true } });
     });
-    const productStory = root.querySelector<HTMLElement>(".product-story");
-    if (productStory) {
-      gsap.from(select(".product-story .eyebrow, .product-story .section-heading > .text-link"), {
-        y: 14, opacity: 0, duration: 0.55, stagger: 0.12, ease: "power3.out",
-        scrollTrigger: { trigger: productStory, start: "top 80%", once: true },
-      });
-    }
-    select(".product-story-card").forEach((card: HTMLElement) => {
-      const mediaElement = card.querySelector<HTMLElement>(".product-story-media");
-      const image = mediaElement?.querySelector<HTMLElement>("img");
-      const copyItems = card.querySelectorAll<HTMLElement>(".category-number, h3, p, .product-story-copy > a");
-      const timeline = gsap.timeline({
-        scrollTrigger: { trigger: card, start: "top 78%", once: true },
-      });
-      if (mediaElement) {
-        timeline.from(mediaElement, { y: 36, opacity: 0, clipPath: "inset(12% 0% 12% 0%)", duration: 1, ease: "power3.inOut" }, 0);
-      }
-      if (image) {
-        timeline.from(image, { scale: 1.1, duration: 1.25, ease: "power2.out" }, 0);
-        gsap.fromTo(image, { yPercent: -4 }, { yPercent: 4, ease: "none",
-          scrollTrigger: { trigger: card, start: "top bottom", end: "bottom top", scrub: 0.8 } });
-      }
-      timeline.from(copyItems, { y: 24, opacity: 0, duration: 0.55, stagger: 0.09, ease: "power3.out" }, "-=0.65");
-    });
     const cleanupProducts = mountProductsMotion(root);
     return () => { cleanupProducts(); splits.forEach((split) => split.revert()); root.classList.remove("reference-motion"); };
   });
@@ -60,9 +42,16 @@ export function mountReferenceMotion(root: HTMLElement) {
     const hero = root.querySelector(".home-hero-scroll");
     const heroContent = root.querySelector<HTMLElement>(".home-hero .hero-grid");
     if (hero) {
-      gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: hero, start: "top top", end: "bottom bottom", scrub: true,
-        onUpdate: (self) => { if (heroContent) heroContent.inert = self.progress >= 0.18; },
-      } })
+      gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: {
+          trigger: hero,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: true,
+          onUpdate: ({ progress }) => { if (heroContent) heroContent.inert = progress >= 0.18; },
+        },
+      })
         .to(select(".home-hero .hero-grid, .hero-footnote"), { opacity: 0, y: -60, duration: 0.18 }, 0)
         .fromTo(select(".hero-blueprint"), { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0)
         .to(select(".home-hero-media"), { clipPath: "inset(0% 0% 100% 0%)", duration: 1 }, 0)

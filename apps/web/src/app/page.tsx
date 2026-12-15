@@ -6,8 +6,8 @@ import { HomeLinkedInFeed } from "@/components/home-linkedin-feed";
 import { LogoIntro } from "@/components/logo-intro";
 import { ParallaxHeroMedia } from "@/components/parallax-hero-media";
 import { TechnologyDrawing } from "@/components/technology-drawing";
-import { TypewriterHeading } from "@/components/typewriter-heading";
 import { industries, productCategories, technologies } from "@/content/catalogue";
+import "./homepage.css";
 
 export const metadata: Metadata = { title: "Corrosion-Resistant Process Engineering", description: "AMPAR designs and manufactures FRP, thermoplastic and dual-laminate process equipment for demanding industrial environments.", alternates: { canonical: "/" } };
 
@@ -45,15 +45,51 @@ export default function HomePage() {
         <div className="shell hero-footnote"><span>Design</span><span>Manufacture</span><span>Installation support</span></div>
       </section></div>
 
-      <section className="section home-positioning" aria-labelledby="positioning-heading"><div className="shell positioning-grid"><p className="eyebrow dark">Built around the process</p><div><h2 id="positioning-heading">We engineer the barrier between aggressive chemistry and critical operations.</h2><div className="positioning-copy"><p>AMPAR combines material knowledge with practical fabrication to create equipment that fits the process—not the other way around.</p><Link className="text-link" href="/about">Meet AMPAR <span aria-hidden="true">→</span></Link></div></div></div></section>
+      <section className="section product-story home-product-overview" aria-labelledby="categories-heading">
+        <div className="shell section-heading">
+          <div>
+            <p className="eyebrow">Product portfolio</p>
+            <h2 id="categories-heading">Corrosion-resistant equipment</h2>
+          </div>
+          <Link className="text-link light-link" href="/products">View full catalogue</Link>
+        </div>
+        <div className="shell home-product-grid">
+          {productCategories.map((category, index) => (
+            <article className="home-product-family" key={category.slug}>
+              <Link href={`/products#${category.slug}`}>
+                <div className="home-product-image">
+                  <Image src={productImages[index]} alt="" fill sizes="(max-width: 600px) 30vw, (max-width: 1023px) 50vw, 40vw" />
+                </div>
+                <div className="home-product-summary">
+                  <h3>{category.name}</h3>
+                  <p>{category.summary}</p>
+                </div>
+              </Link>
+            </article>
+          ))}
+        </div>
+      </section>
 
-      <section className="section product-story" aria-labelledby="categories-heading"><div className="shell section-heading home-section-heading"><div><p className="eyebrow">Product capability</p><h2 id="categories-heading">Five families. One engineered system.</h2></div><Link className="text-link light-link" href="/products">View all products <span aria-hidden="true">→</span></Link></div><div className="shell product-story-list">{productCategories.map((category, index) => <article className="product-story-card" key={category.slug}><div className="product-story-media"><Image src={productImages[index]} alt="" fill sizes="(max-width: 832px) 100vw, 42vw" /></div><div className="product-story-copy"><span className="category-number">0{index + 1} / 05</span><h3>{category.name}</h3><p>{category.summary}</p><Link href="/products">Explore family <span aria-hidden="true">↗</span></Link></div></article>)}</div></section>
+      <section className="section quality-story home-quality-overview" aria-labelledby="quality-heading">
+        <div className="shell quality-layout">
+          <figure className="home-quality-photo">
+            <Image src="/products/frp-piping-installation.jpeg" alt="Corrosion-resistant piping installation" fill sizes="(max-width: 1023px) 100vw, 45vw" />
+          </figure>
+          <div className="quality-copy">
+            <p className="eyebrow dark">Manufacturing evidence</p>
+            <h2 id="quality-heading">Built and tested for the application</h2>
+            <p>Checks follow the material and fabrication route selected for each application. The result is traceable, reviewable evidence aligned with the approved project requirements.</p>
+            <ul className="home-quality-checks">{qualityEvidence.map(item => <li key={item}>{item}</li>)}</ul>
+            <Link className="text-link" href="/quality">See our quality approach</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section home-positioning" aria-labelledby="positioning-heading"><div className="shell positioning-grid"><p className="eyebrow dark">Built around the process</p><div><h2 id="positioning-heading">We engineer the barrier between aggressive chemistry and critical operations.</h2><div className="positioning-copy"><p>AMPAR combines material knowledge with practical fabrication to create equipment that fits the process—not the other way around.</p><Link className="text-link" href="/about">Meet AMPAR <span aria-hidden="true">→</span></Link></div></div></div></section>
 
       <section className="section technology-story" id="technologies" aria-labelledby="technologies-heading"><div className="shell"><div className="section-heading home-section-heading"><div><p className="eyebrow dark">Material intelligence</p><h2 id="technologies-heading">Three technologies.<br />Selected for the duty.</h2></div><p className="section-intro">Each construction method solves a different balance of corrosion resistance, purity, strength and lifecycle value.</p></div><div className="technology-stage"><TechnologyDrawing /><div className="technology-grid">{technologies.map((technology, index) => <article key={technology.slug}><div className="technology-media"><Image src={technologyImages[index]} alt="" fill sizes="(max-width: 832px) 100vw, 33vw" /></div><span>0{index + 1}</span><h3>{technology.name}</h3><p>{technology.summary}</p><ul>{technology.materials.slice(0, 4).map((material) => <li key={material}>{material}</li>)}</ul><Link className="text-link" href={`/technologies/${technology.slug}`}>Explore technology <span aria-hidden="true">→</span></Link></article>)}</div></div></div></section>
 
       <section className="section process-story" id="process" aria-labelledby="process-heading"><div className="shell process-layout"><div className="process-intro"><p className="eyebrow">From design to delivery</p><h2 id="process-heading">A controlled path from process data to site.</h2><p>Every project moves through visible engineering and quality gates.</p><Link className="button button-inverse" href="/capabilities">Explore capabilities</Link><div className="process-counter" aria-hidden="true"><span className="process-counter-window"><span className="process-counter-track">{processSteps.map(([number]) => <span key={number}>{number}</span>)}</span></span><span className="process-counter-total">/ 05</span></div></div><div className="process-track"><i className="process-progress" aria-hidden="true" /><ol className="process-steps">{processSteps.map(([number, title, description]) => <li key={number}><span>{number}</span><div><h3>{title}</h3><p>{description}</p></div></li>)}</ol></div></div></section>
-
-      <section className="section quality-story" aria-labelledby="quality-heading"><div className="shell quality-layout"><div className="quality-collage"><figure className="quality-image quality-image-main"><Image src="/products/frp-piping-installation.jpeg" alt="Corrosion-resistant piping installation" fill sizes="(max-width: 832px) 100vw, 48vw" /></figure><figure className="quality-image quality-image-detail"><Image src="/products/frp-packed-bed-scrubber.jpeg" alt="Fabricated packed-bed scrubber" fill sizes="(max-width: 832px) 48vw, 22vw" /></figure><span className="quality-tag">Built. Checked. Documented.</span></div><div className="quality-copy"><p className="eyebrow dark">Manufacturing evidence</p><TypewriterHeading as="h2" id="quality-heading" text="Quality is built into every stage—not inspected in at the end." /><p>Checks follow the material and fabrication route selected for each application. The result is traceable, reviewable evidence aligned with the approved project requirements.</p><div className="quality-evidence">{qualityEvidence.map((item, index) => <span key={item}><b>0{index + 1}</b>{item}</span>)}</div><Link className="text-link" href="/quality">See our quality approach <span aria-hidden="true">→</span></Link></div></div></section>
 
       <section className="industries-story" aria-labelledby="industries-heading"><div className="shell industries-title"><p className="eyebrow">Industries served</p><h2 id="industries-heading">Where corrosion cannot be an afterthought.</h2></div><div className="industry-marquee" aria-label="Industries served"><div className="industry-marquee-track">{[0, 1].map((copy) => <div className="industry-marquee-group" key={copy} aria-hidden={copy === 1 ? true : undefined}>{industries.slice(0, 8).map((industry, index) => <Link href="/industries" key={industry.slug} tabIndex={copy === 1 ? -1 : undefined}><span>0{index + 1}</span>{industry.name}</Link>)}</div>)}</div></div></section>
 

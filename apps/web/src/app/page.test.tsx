@@ -32,6 +32,8 @@ describe("HomePage", () => {
     expect(screen.getAllByText("Dual Laminate")).not.toHaveLength(0);
     const feed = screen.getByRole("region", { name: "LinkedIn updates" });
     expect(feed.closest(".home-hero")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Storage Equipment/i })).toHaveAttribute("href", "/products#storage-equipment");
+    expect(screen.getByRole("link", { name: "See our quality approach" })).toHaveAttribute("href", "/quality");
   });
 
   it("embeds the supplied LinkedIn post and links to its original", async () => {
